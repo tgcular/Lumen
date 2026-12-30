@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@theme { --color-night:#111113; --color-panel:#1c1c20; --color-flame:#f5b733; --color-ink:#f3efe6; }
+body { background:#08080a; color:var(--color-ink); font-family:system-ui,sans-serif; }
+.serif { font-family:Georgia,serif; }
+.candle { position:relative; width:34px; height:96px; margin-top:48px; }
+.wax { position:absolute; bottom:0; width:100%; height:80px; border-radius:6px; background:linear-gradient(90deg,#cfc4ab,#fff6e0,#b9ad93); }
+.flame { position:absolute; bottom:82px; left:6px; width:22px; height:40px; border-radius:50% 50% 45% 45%/65% 65% 35% 35%;
+  background:radial-gradient(circle at 50% 75%,#fff 0 12%,#ffd45a 35%,#f08a12 80%); box-shadow:0 0 45px 16px #f5a52355;
+  transform-origin:bottom; animation:flicker 1.6s ease-in-out infinite alternate; }
+@keyframes flicker { 30%{transform:scale(.94,1.08) rotate(-3deg)} 65%{transform:scale(1.05,.95) rotate(2deg)} 100%{transform:scale(.97,1.04)} }
+.burst { animation:burst 1s ease-out forwards; }
+@keyframes burst { 0%{opacity:0;transform:scale(.3)} 35%{opacity:1;transform:scale(1.3)} 100%{opacity:0;transform:translateY(-90px) scale(1)} }
+@media (prefers-reduced-motion:reduce){ .flame{animation:none} }
+body { background:radial-gradient(900px 500px at 50% -10%,#2a200f,#111113 60%) fixed; }
+.no-bar { scrollbar-width:none; }
